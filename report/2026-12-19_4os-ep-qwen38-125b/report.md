@@ -46,13 +46,14 @@ All arms ran on the identical `Qwen3.8-Flash-Next-UD-IQ4_XS` (`ctx=65536`, `kv=q
 | :--- | ---: | ---: | ---: | ---: | :--- |
 | **`4-OS EP K=0` (this report, `28G` host + 3 workers, `EMA`)** | **`19,941 MiB`** | `925.30` | `23.22` (`5.1%`) | **`30.42 / 28.20`** | **`25.00` / `1,010.27`** |
 | `4-OS EP K=7` (`28G` host + `13.38G` Mini-PC + `2.82G` iPad + `5.45G` NP3, `EMA`) | `19,186 MiB` | `946.13` | `23.24` (`4.2%`) | `29.44 / 28.01` | `20.15 / 977.53` |
-| `4-OS PP` (`0..32` CUDA + `32..34` Hexagon + `34..47` CPU `8T` + `47..48` Metal, `--drafter none`) | `15,722 MiB` | `67.89` | `11.26` (`3.8%`) | `10.49 / 10.52` | `10.40 / 74.42` |
+| `4-OS PP (HeadOutput, DFlash2, n_rs_seq=7)` (`0..32` CUDA + `32..34` POCO F7 Hex + `34..47` CPU `8T` + `47..48` Metal) | `14,598 MiB` | `65.44` | `15.26` (`5.1%`) | `14.68 / 14.38` | `12.04 / 72.00` |
+| `4-OS PP (drafter=none)` (`0..32` CUDA + `32..34` NP3 Hex + `34..47` CPU `8T` + `47..48` Metal) | `15,722 MiB` | `67.89` | `11.26` (`3.8%`) | `10.49 / 10.52` | `10.40 / 74.42` |
 | `2-Host EP B1b` (`30G` host + `22G` Mini-PC, `EMA`) | `14,483 MiB` | `1,001.94` | `35.70` (`3.5%`) | `43.73 / 41.73` | `37.80 / 1,111.04` |
 
-- **4-OS EP (`K=0`) vs 4-OS PP**:
-  - **Decode**: `30.42` vs `10.49 tok/s` (`real T=0`, **`2.90×`** faster) and `28.20` vs `10.52 tok/s` (`T=0.7`, **`2.68×`** faster).
-  - **Prefill**: `pp8192 925.30` vs `67.89 tok/s` (**`13.6×`** faster) and `depth 48k pp 1,010.27` vs `74.42 tok/s` (`49.00 s` vs `665.25 s` TTFT) because `remote_prefill=off` keeps full 48-layer prompt processing on host CUDA rather than passing every token serially through USB 2.0 AOA and CPU stages.
-  - **PP drafter constraint**: `4-OS PP` ran with `--drafter none` because on speculative rollback (`rb=1`), Stage 2 (`accord-engine-llamacpp` `[34..47)`) returned `llama_memory_seq_rm rollback failed at pos 39` (`llama.cpp` does not support partial mid-sequence DeltaNet rollback on `qwen4exp`).
+- **4-OS EP (`K=0`, `DFlash2`) vs same-drafter 4-OS PP (`DFlash2`, `n_rs_seq=7`)**:
+  - **Decode**: `30.42` vs `14.68 tok/s` (`real T=0`, **`2.07×`** faster) and `28.20` vs `14.38 tok/s` (`T=0.7`, **`1.96×`** faster), while leaving **`+5.2 GiB`** more host RAM free (`19,941` vs `14,598 MiB`).
+  - **Prefill**: `pp8192 925.30` vs `65.44 tok/s` (**`14.1×`** faster) and `depth 48k pp 1,010.27` vs `72.00 tok/s` (**`14.0×`** faster, `49.0 s` vs `687.6 s` TTFT) because `remote_prefill=off` keeps full 48-layer prompt processing on host CUDA rather than passing every token serially through USB 2.0 AOA and CPU stages.
+  - **PP speculative rollback (`n_rs_seq=7`)**: Before `n_rs_seq=7`, `DFlash2` in 4-OS PP hit `llama_memory_seq_rm rollback failed` on hybrid DeltaNet layers (`34..47`), so the earlier PP baseline ran with `--drafter none` (`10.49 / 10.52 tok/s`). With `n_rs_seq=7` enabled in v0.6.0, `4-OS PP (DFlash2)` completed all `6,452` windows (`2,463` rollback tokens across `1,366` windows, `0` errors), boosting `real T=0 / T=0.7` by `+39.9% / +36.7%` over `drafter=none`.
 - **Why `K=0` beat `K=7`**: `K=7` forced 7 shared layers (`5.45 GiB`) onto the slower USB 2.0 AOA Android link, whereas `K=0` packs high-bandwidth Mini-PC (`14.00 GiB`) and iPad (`4.71 GiB`) first and places only the coldest `2.94 GiB (3L)` on Android. That cut Android dispatches by `42.4%`, iPad dispatches by `29.2%`, total exposed remote wait by `11.7%`, and startup time by `34.8%` (`214.03 s` vs `328.14 s`).
 - **Vs 2-Host EP `B1b`**: When a single 1GbE worker has `22 GiB` available, `B1b` is faster (`43.73` vs `30.42 tok/s`). Spreading across 3 heterogeneous workers leaves `5.46 GiB` more host free RAM (`19,941` vs `14,483 MiB`) and `5.43 GiB` more Mini-PC free RAM (`10,901` vs `5,472 MiB`) while sustaining `30.42 tok/s` with `0` garbled output.
 
