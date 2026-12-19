@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-18T12:00:15Z",
+  "status": "complete",
+  "label": "Bench4 qwen4_hetero_pp: Strata q4_lite CUDA 0..32 HeadOutput (MTP max_t=4) x Mini-PC llamacpp CPU 8T 32..40 Stage",
+  "track": "custom",
+  "mode": "dedicated",
+  "model": "qwen4-35b-a3b",
+  "model_sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8",
+  "thinking": false,
+  "hardware": {
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 20,
+    "ram_total_mib": 65277.05,
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "software": {
+    "python": "3.12.10",
+    "tool": "accord_bench.py",
+    "schema_version": "1.0.0"
+  },
+  "metrics": {
+    "pp_prompt_tps_median": {
+      "512": 216.9585,
+      "2048": 226.5445,
+      "8192": 219.2732
+    },
+    "tg_decode_tps_median": 48.2431,
+    "real_decode_tps_median": {
+      "0": 49.4281
+    }
+  },
+  "sanity_passed": 6,
+  "sanity_total": 6,
+  "telemetry": {
+    "os_free_start_mib": 29341.59,
+    "os_free_min_mib": 29217.66,
+    "vram_peak_mib": 14326.0
+  },
+  "missing_count": 2
+}

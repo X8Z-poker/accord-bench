@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-18T20:30:12Z",
+  "status": "complete",
+  "label": "Bench2 B1b (v3): 2-Host EP (Strata CUDA 0..48 30GiB + DFlash2 + Mini-PC llamacpp 22GiB, warm EMA, rp=0)",
+  "track": "custom",
+  "mode": "dedicated",
+  "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004",
+  "model_sha256": "93ff23a08e5cd7501f24fa16f5b415d5807d0175e04edd3ed6a7a41b601a4eef",
+  "thinking": false,
+  "hardware": {
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 20,
+    "ram_total_mib": 65277.05,
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "software": {
+    "python": "3.12.10",
+    "tool": "accord_bench.py",
+    "schema_version": "1.0.0"
+  },
+  "metrics": {
+    "pp_prompt_tps_median": {
+      "512": 91.0811,
+      "2048": 264.3549,
+      "8192": 1001.9368
+    },
+    "tg_decode_tps_median": 35.6997,
+    "real_decode_tps_median": {
+      "0": 43.7276,
+      "0.7": 41.7348
+    }
+  },
+  "sanity_passed": 6,
+  "sanity_total": 6,
+  "telemetry": {
+    "os_free_start_mib": 17889.97,
+    "os_free_min_mib": 14483.24,
+    "vram_peak_mib": 14331.0
+  },
+  "missing_count": 2
+}

@@ -1,0 +1,70 @@
+# Sanitized cluster configuration for 4-OS x 4-Accelerator MoE EP (Qwen3.8-Flash-Next 125B UD-IQ4_XS)
+# Replace 192.0.2.x addresses and /models/... paths with your trusted LAN/VPN/USB values.
+# Export STRATA_UNBUFFERED_LOAD=1 and STRATA_PROFILE_EMA_PATH=/path/to/profile.ema on the host.
+# Note: Start Android EP worker with --max-ram-gib 5.8 (or higher) to allow ~1.059x Hexagon 3D slab overhead.
+
+[cluster]
+host              = "host_main"
+leader            = "host_main.gpu1"
+wire_quant        = "q8_0"
+session_cache_ram = "0B"
+default_model     = "qwen38"
+
+[gateway]
+max_body_bytes     = 16777216
+max_prompt_tokens  = 65536
+max_output_tokens  = 8192
+max_context_tokens = 65536
+
+[models.qwen38]
+path  = "/models/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf"
+draft = "/models/Qwen3.8-Flash-Next-DFlash2-q4_0-selq4.gguf"
+
+[islands.host_main]
+address     = "192.0.2.20:30550"
+tier        = 1
+engine      = "accord-engine-strata"
+backend     = "cuda"
+engine_args = ["--ram-keep-gib", "3", "--resident-budget-gib", "28"]
+[islands.host_main.units]
+gpu1_vram = { use = true, budget = "-1728MiB", layers = "0..48" }
+sys_ram   = { use = true, budget = "28GiB", by = "gpu1" }
+[islands.host_main.tune]
+vram_reserve_mib = "1728"
+max_chunk        = "8192"
+io_timeout_secs  = "600"
+
+[islands.mini_pc]
+address = "192.0.2.30:30550"
+role    = "expert"
+tier    = 1
+engine  = "accord-engine-llamacpp"
+backend = "cpu"
+[islands.mini_pc.units]
+sys_ram = { use = true, budget = "14GiB", by = "cpu" }
+[islands.mini_pc.tune]
+threads         = "8"
+io_timeout_secs = "600"
+
+[islands.ipad_m3]
+address = "192.0.2.40:30550"
+role    = "expert"
+tier    = 1
+engine  = "accord-engine-llamacpp"
+backend = "metal"
+[islands.ipad_m3.units]
+metal_vram = { use = true, budget = "4823MiB" }
+[islands.ipad_m3.tune]
+io_timeout_secs = "600"
+
+[islands.android_np3]
+address = "127.0.0.1:30550"
+role    = "expert"
+tier    = 2
+engine  = "accord-engine-experimental-mobile"
+backend = "hexagon"
+[islands.android_np3.units]
+sys_ram = { use = true, budget = "5580MiB", by = "cpu" }
+[islands.android_np3.tune]
+threads         = "6"
+io_timeout_secs = "600"

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-19T00:07:12Z",
+  "status": "complete",
+  "label": "Bench3 Arm 2: 4-OS EP (Win11 Strata 0..48 28GiB + DFlash2 + Mini-PC 14GiB + iPad 4.71GiB + NP3 5.45GiB, K=0, EMA, rp=0)",
+  "track": "custom",
+  "mode": "dedicated",
+  "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004",
+  "model_sha256": "93ff23a08e5cd7501f24fa16f5b415d5807d0175e04edd3ed6a7a41b601a4eef",
+  "thinking": false,
+  "hardware": {
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 20,
+    "ram_total_mib": 65277.05,
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "software": {
+    "python": "3.12.10",
+    "tool": "accord_bench.py",
+    "schema_version": "1.0.0"
+  },
+  "metrics": {
+    "pp_prompt_tps_median": {
+      "512": 78.418,
+      "2048": 228.7288,
+      "8192": 925.3017
+    },
+    "tg_decode_tps_median": 23.2163,
+    "real_decode_tps_median": {
+      "0": 30.4199,
+      "0.7": 28.2049
+    }
+  },
+  "sanity_passed": 6,
+  "sanity_total": 6,
+  "telemetry": {
+    "os_free_start_mib": 22618.18,
+    "os_free_min_mib": 19941.31,
+    "vram_peak_mib": 14243.0
+  },
+  "missing_count": 2
+}

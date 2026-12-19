@@ -1,0 +1,45 @@
+# Sanitized cluster configuration for 2-Host same-engine PP (Qwen3.6-35B-A3B Q4_K_M)
+# Replace 192.0.2.x addresses and /models/... paths with your trusted LAN/VPN values.
+
+[cluster]
+host              = "host_main"
+leader            = "host_main.gpu0"
+wire_quant        = "q8_0"
+session_cache_ram = "0B"
+default_model     = "qwen36"
+
+[gateway]
+max_body_bytes     = 16777216
+max_prompt_tokens  = 16384
+max_output_tokens  = 4096
+max_context_tokens = 16384
+
+[models.qwen36]
+path = "/models/Qwen3.6-35B-A3B-Q4_K_M.gguf"
+
+[islands.host_main]
+address = "192.0.2.20:30550"
+engine  = "accord-engine-llamacpp"
+backend = "cuda"
+[islands.host_main.units]
+gpu0_vram = { use = true, budget = "-1728MiB", layers = "0..25" }
+sys_ram   = { use = true, budget = "0", by = "gpu0" }
+[islands.host_main.tune]
+vram_reserve_mib = "1728"
+max_chunk        = "512"
+max_window       = "1"
+output_owner     = "head"
+io_timeout_secs  = "600"
+
+[islands.mini_pc]
+address = "192.0.2.30:30550"
+tier    = 2
+engine  = "accord-engine-llamacpp"
+backend = "cpu"
+[islands.mini_pc.units]
+sys_ram = { use = true, budget = "16GiB", by = "cpu", layers = "25..40" }
+[islands.mini_pc.tune]
+threads         = "8"
+max_chunk       = "512"
+max_window      = "1"
+io_timeout_secs = "600"

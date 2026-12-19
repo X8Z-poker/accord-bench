@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-18T11:08:55Z",
+  "status": "complete",
+  "label": "Bench1 a1_pp_mmap: Accord PP 5dbb1917 (--drafter none, 25+15L HeadOutput q8_0, mmap)",
+  "track": "custom",
+  "mode": "dedicated",
+  "model": "qwen3.6-35b-a3b",
+  "model_sha256": "671e47e0ec53c665d048b98c3ecbfd5236b5ca9c3e02ed19fc8f81f7b85140c7",
+  "thinking": false,
+  "hardware": {
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 20,
+    "ram_total_mib": 65277.05,
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "software": {
+    "python": "3.12.10",
+    "tool": "accord_bench.py",
+    "schema_version": "1.0.0"
+  },
+  "metrics": {
+    "pp_prompt_tps_median": {
+      "512": 170.0268,
+      "2048": 162.3261
+    },
+    "tg_decode_tps_median": 24.0966,
+    "real_decode_tps_median": {
+      "0": 22.9517
+    }
+  },
+  "sanity_passed": 6,
+  "sanity_total": 6,
+  "telemetry": {
+    "os_free_start_mib": 26558.62,
+    "os_free_min_mib": 26145.66,
+    "vram_peak_mib": 14060.0
+  },
+  "missing_count": 2
+}

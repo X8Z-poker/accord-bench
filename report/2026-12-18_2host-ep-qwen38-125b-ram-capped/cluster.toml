@@ -1,0 +1,46 @@
+# Sanitized cluster configuration for 2-Host RAM-capped MoE EP (Qwen3.8-Flash-Next 125B UD-IQ4_XS)
+# Replace 192.0.2.x addresses and /models/... paths with your trusted LAN/VPN values.
+# Export STRATA_UNBUFFERED_LOAD=1 and STRATA_PROFILE_EMA_PATH=/path/to/profile.ema on the host.
+
+[cluster]
+host              = "host_main"
+leader            = "host_main.gpu1"
+wire_quant        = "q8_0"
+session_cache_ram = "0B"
+default_model     = "qwen38"
+
+[gateway]
+max_body_bytes     = 16777216
+max_prompt_tokens  = 65536
+max_output_tokens  = 8192
+max_context_tokens = 65536
+
+[models.qwen38]
+path  = "/models/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf"
+draft = "/models/Qwen3.8-Flash-Next-DFlash2-q4_0-selq4.gguf"
+
+[islands.host_main]
+address     = "192.0.2.20:30550"
+tier        = 1
+engine      = "accord-engine-strata"
+backend     = "cuda"
+engine_args = ["--ram-keep-gib", "3", "--resident-budget-gib", "30"]
+[islands.host_main.units]
+gpu1_vram = { use = true, budget = "-1728MiB", layers = "0..48" }
+sys_ram   = { use = true, budget = "30GiB", by = "gpu1" }
+[islands.host_main.tune]
+vram_reserve_mib = "1728"
+max_chunk        = "8192"
+io_timeout_secs  = "600"
+
+[islands.mini_pc]
+address = "192.0.2.30:30550"
+role    = "expert"
+tier    = 2
+engine  = "accord-engine-llamacpp"
+backend = "cpu"
+[islands.mini_pc.units]
+sys_ram = { use = true, budget = "22GiB", by = "cpu" }
+[islands.mini_pc.tune]
+threads         = "8"
+io_timeout_secs = "600"
