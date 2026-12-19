@@ -38,9 +38,10 @@ Claude Code、Codex、OpenCode、Antigravity などで使えます。
 
 ## レポート一覧
 
+<!-- 新しいレポート行は下の表の先頭（見出し区切り行の直下）へ追記してください（新しい順）。 -->
+
 | Date | Setup / Topology | Model & Quant | Mode | Real Decode (tok/s) | Host Free RAM | Report | Author |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-<!-- Add new report rows right below this line (newest first). -->
 | 2026-12-19 | Win11 RTX 4070 TiS + Mini-PC 5825U + iPad Air M3 + Android NP3 (4-OS) | Qwen3.8-Flash-Next 125B UD-IQ4_XS | EP (28G cap + 21.65G) | 30.42 (T=0) / 28.20 (T=0.7) | 19.5 GiB | [report](report/2026-12-19_4os-ep-qwen38-125b/report.md) | @X8Z-poker |
 | 2026-12-18 | Win11 RTX 4070 TiS (Strata) + Ubuntu 5825U (llamacpp 8T) | Qwen3.8-Flash-Next 125B UD-IQ4_XS | EP (30G+22G, EMA) | 43.73 (T=0) / 41.73 (T=0.7) | 14.1 GiB | [report](report/2026-12-18_2host-ep-qwen38-125b-ram-capped/report.md) | @X8Z-poker |
 | 2026-12-18 | Win11 RTX 4070 TiS (Strata) + Ubuntu 5825U (llamacpp 8T) | Qwen4-35B-A3B UD-Q4_K_XL | PP (32+8L, MTP) | 49.43 (T=0) | 28.5 GiB | [report](report/2026-12-18_2host-strata-llamacpp-pp-qwen4-35b/report.md) | @X8Z-poker |

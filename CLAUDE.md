@@ -114,7 +114,7 @@ For an unmeasured compatibility report, set `Status: hardware-only` near the top
 
 ## Step 5: Update `README.md`
 
-Add 1 row at the top of the **Report Table** in `README.md` (immediately below the `<!-- Add new report rows right below this line (newest first). -->` marker):
+Add 1 row at the top of the **Report Table** in `README.md` (immediately below the header separator row `| :--- | ... |`, newest first):
 
 ```markdown
 | YYYY-MM-DD | Win11 RTX 4070 TiS + Ubuntu 5825U | Qwen3.6-35B-A3B Q4_K_M | PP | 22.95 | 14.1 GiB | [report](report/YYYY-MM-DD_<slug>/report.md) | @handle |
