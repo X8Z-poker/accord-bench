@@ -10,7 +10,7 @@ Status: measured
 | Author | @X8Z-poker |
 | Topology | 1 Host + 1 Worker (2 nodes, same-engine PP) |
 | Link / Network | Wired 1GbE LAN (`1000 Mbps`, TCP) |
-| Host HW / OS / Engine | Core i5-14600K (`20T`) / RTX 4070 Ti SUPER 16 GiB (`sm_89`, `--vram-reserve-mib 1728`) / 64 GiB DDR4 (`65,277 MiB`) / Windows 11 / `accord-engine-llamacpp` (`llama.cpp` `5dbb1917`, `ggml/` zero-diff) |
+| Host HW / OS / Engine | Core i5-14600K (`20T`) / RTX 4070 Ti SUPER 16 GiB (`sm_89`, `--vram-reserve 1728`) / 64 GiB DDR4 (`65,277 MiB`) / Windows 11 / `accord-engine-llamacpp` (`llama.cpp` `5dbb1917`, `ggml/` zero-diff) |
 | Workers HW / OS / Engine | Ryzen 7 5825U (`8T` CPU AVX2) / 32 GiB DDR4 / Ubuntu 24.04 / `accord-engine-llamacpp` (`llama.cpp` `5dbb1917`) |
 | Model & Quant | `Qwen3.6-35B-A3B` (`Q4_K_M`, `19.02 GiB`, 40 layers, 256 experts, 8 active/tok) |
 | Mode (PP / EP) | PP (`25 + 15` layers, `HeadOutput`, `wire_quant = q8_0`, `mmap`, `--drafter none`) |

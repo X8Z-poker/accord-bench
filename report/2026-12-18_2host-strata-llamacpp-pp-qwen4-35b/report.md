@@ -10,7 +10,7 @@ Status: measured
 | Author | @X8Z-poker |
 | Topology | 1 Host + 1 Worker (2 nodes, cross-engine MIT PP) |
 | Link / Network | Wired 1GbE LAN (`1000 Mbps`, TCP) |
-| Host HW / OS / Engine | Core i5-14600K (`20T`) / RTX 4070 Ti SUPER 16 GiB (`sm_89`, `--vram-reserve-mib 1728`, `--ram-budget-bytes 12GiB`) / 64 GiB DDR4 (`65,277 MiB`) / Windows 11 / `accord-engine-strata` (`q4_lite` CUDA `0..32`, `HeadOutput`, `--drafter mtp --max-window 4 --mtp-max-t 4`) |
+| Host HW / OS / Engine | Core i5-14600K (`20T`) / RTX 4070 Ti SUPER 16 GiB (`sm_89`, `--vram-reserve 1728`, `--ram-budget 12GiB`) / 64 GiB DDR4 (`65,277 MiB`) / Windows 11 / `accord-engine-strata` (`q4_lite` CUDA `0..32`, `HeadOutput`, `--drafter mtp --max-window 4 --mtp-max-t 4`) |
 | Workers HW / OS / Engine | Ryzen 7 5825U (`8T` CPU AVX2) / 32 GiB DDR4 / Ubuntu 24.04 / `accord-engine-llamacpp` (`32..40` Stage, `4.76 GiB` standalone slice) |
 | Model & Quant | `Qwen4-35B-A3B` (`UD-Q4_K_XL`, 40 layers, 256 experts) |
 | Mode (PP / EP) | PP (`0..32` CUDA + `32..40` CPU `8T`, `HeadOutput`, `wire_quant = q8_0`, MTP `max_window=4`, `mtp_max_t=4`) |
